@@ -88,5 +88,15 @@
     "text": "Most businesses treat customer inquiries as a linear process: an email arrives, someone reads it, then someone replies. The overlooked bottleneck is the time spent categorizing these inquiries before a human even lays eyes on them. When your team spends hours manually sorting support tickets by urgency or topic, the delay often leads to a drop in responsiveness.\n\nFor example, imagine a workflow where an incoming email triggers an n8n automation. The AI analyzes the intent of the message, tags it by department, and drafts a relevant response based on your documentation, saving it as a draft for your team to review. \n\nTo start fixing this, try this simple checklist:\n\n1. Map out the three most common questions your inbox receives.\n2. Identify which of these can be resolved with existing internal documentation.\n3. Draft a standardized response for those categories.\n\nOnce those are defined, the technical layer of connecting your email provider to an automation tool becomes much more effective. How much time does your team currently spend on manual sorting each week?",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-11-28-n8n-ai-automation.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-11-29",
+    "status": "queued",
+    "service": "Business Systems",
+    "buffer_post_id": "6b0b550a1a50ad4050712ab9",
+    "due_at": "2026-11-29T17:22:00.000Z",
+    "text": "Adding new software to your business stack often feels like a shortcut to efficiency. But buying a tool before mapping your current workflow is like building an addition to a house that has a shaky foundation. You end up with an expensive system that solves the wrong problems.\n\nBefore you subscribe to another platform, try this three-step audit:\n\nFirst, map your existing manual handoffs. Where do you find yourself copying and pasting data from a website form to a spreadsheet? That is your primary automation target.\n\nSecond, define your core metric. For example, if you are an agency, your goal might be reducing the time between a lead reaching your site and receiving a personalized follow-up.\n\nThird, verify your data flow. Ensure your website, your CRM, and your communication tools are actually speaking the same language before you introduce complex automation logic.\n\nFixing the connection between these systems usually delivers more growth than adding features. What is the one manual task currently eating up your Tuesday mornings?\n\n#BusinessSystems #Operations",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-11-29-business-systems.png",
+    "image_source": "fallback-card-after-error"
   }
 ]
