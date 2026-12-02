@@ -108,5 +108,15 @@
     "text": "A common trap in WordPress management is letting the site architecture grow organically rather than strategically. When new features are added as individual plugins without considering how they interact, the site often ends up with competing scripts, redundant database queries, and a cluttered backend.\n\nFor example, if you install separate plugins for contact forms, marketing analytics, and image optimization, each one might load its own set of stylesheets and scripts on every single page of your site, regardless of whether that page actually needs them. This creates unnecessary overhead.\n\nTo improve your site usability and performance, follow this simple checklist:\n\n1. Review your plugin list monthly and remove anything that is not actively serving a critical business function.\n2. Ensure your theme is only loading the assets required for the specific page being viewed.\n3. Verify that your core plugins are not performing overlapping tasks that could be handled by a single, well-optimized solution.\n\nTaking a minimalist approach to your site architecture often leads to a more stable and predictable environment for your visitors. When was the last time you audited the active plugins on your business website?",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-11-30-wordpress.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-12-02",
+    "status": "queued",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b1020bacb8a906546b7dcb2",
+    "due_at": "2026-12-03T10:47:00.000Z",
+    "text": "Most business owners end up staring at a wall of charts that show everything except what actually matters. When you have access to every metric, you end up measuring nothing.\n\nEffective decision-making relies on a simple framework rather than complex reporting. Try this three-step audit for your current dashboard:\n\nFirst, identify the one metric that directly reflects your current primary business goal, such as customer acquisition or operational efficiency. \n\nSecond, eliminate any data points that do not directly inform a specific action. For example, if you track daily traffic but have no way to adjust your site content based on that number, it belongs in a deep archive, not on your daily view.\n\nThird, map the remaining metrics to a clear decision. If a specific trend line dips, what is the exact step you take to address it?\n\nIf you stripped your dashboard down to just two charts, which ones would stay? I am curious to hear what you find most essential to track.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-02-data-analytics.png",
+    "image_source": "fallback-card-after-error"
   }
 ]
