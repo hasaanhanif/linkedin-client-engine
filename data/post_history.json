@@ -118,5 +118,15 @@
     "text": "Most business owners end up staring at a wall of charts that show everything except what actually matters. When you have access to every metric, you end up measuring nothing.\n\nEffective decision-making relies on a simple framework rather than complex reporting. Try this three-step audit for your current dashboard:\n\nFirst, identify the one metric that directly reflects your current primary business goal, such as customer acquisition or operational efficiency. \n\nSecond, eliminate any data points that do not directly inform a specific action. For example, if you track daily traffic but have no way to adjust your site content based on that number, it belongs in a deep archive, not on your daily view.\n\nThird, map the remaining metrics to a clear decision. If a specific trend line dips, what is the exact step you take to address it?\n\nIf you stripped your dashboard down to just two charts, which ones would stay? I am curious to hear what you find most essential to track.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-02-data-analytics.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-12-05",
+    "status": "queued",
+    "service": "n8n AI Automation",
+    "buffer_post_id": "6b134749553e4aa09cc8dfdb",
+    "due_at": "2026-12-05T06:51:00.000Z",
+    "text": "The impulse to buy new software usually hits when a business process feels broken. You see a tool that promises to fix your lead management or customer support, and it feels like the easiest way forward.\n\nBut before you subscribe to another monthly fee, check your current workflow against these three criteria:\n\n1. Is the process repeatable? If you do not have a defined set of steps that happens every time a lead arrives, the software will just automate chaos.\n2. Do you have a manual version that works? If you cannot run the process manually, you cannot identify the actual bottlenecks for an automation tool to solve.\n3. Is the data clean? Automating a system that pulls from inconsistent spreadsheets or messy email threads will only compound your errors.\n\nFor example, if you want to use n8n to route support tickets, ensure your incoming emails are tagged consistently first. Automation is a bridge, not a foundation.\n\nWhat is one process in your business that feels more like a chore than a strategy? #Automation #BusinessEfficiency",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-05-n8n-ai-automation.png",
+    "image_source": "fallback-card-after-error"
   }
 ]
