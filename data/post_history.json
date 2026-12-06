@@ -138,5 +138,15 @@
     "text": "Most business owners manage their website, their CRM, and their analytics as three separate entities. They look at the website for traffic, the CRM for leads, and the analytics for trends, but they rarely see how the data flows between them. This fragmentation is where opportunities go to die. When your website operates in a vacuum, you lose the ability to see which specific content actually drives your business forward.\n\nTo bridge this gap, you need to ask your developer or agency one specific question: How does my website architecture support automated data collection between my lead sources and my reporting tools? \n\nIf the answer is a blank stare or a mention of basic page views, you are missing the chance to connect your front-end experience with your back-end operations. For example, if you can trigger a signal from a contact form straight into an automation platform that tags the lead by source and updates your dashboard in real-time, you stop guessing what works. \n\nAre your digital systems talking to each other, or are they just coexisting?\n\n#BusinessSystems #Automation",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-06-business-systems.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-12-07",
+    "status": "queued",
+    "service": "WordPress",
+    "buffer_post_id": "6b15e52d16d4a81b5af66cca",
+    "due_at": "2026-12-07T17:53:00.000Z",
+    "text": "Founders often view their WordPress site as a finished product once it goes live. In reality, a website is more like a piece of equipment that needs regular calibration to keep serving its purpose. If you are noticing that visitors are not moving through your site as expected, it might not be a lack of traffic, but a friction in the path you have laid out.\n\nYou can perform three quick checks today to see how your site is functioning for your visitors.\n\nFirst, check your mobile navigation. Open your site on your phone and try to reach your primary call to action using only your thumb. If the buttons are too small or the menu is difficult to trigger, you are creating unnecessary resistance.\n\nSecond, review your content hierarchy. Look at your homepage and ask if the most important information is visible without scrolling. For example, if a visitor has to hunt for your service offering, they will likely leave before finding it.\n\nThird, test the speed of your contact forms. If a form takes several seconds to load or fails to provide immediate feedback after submission, users may assume the site is broken and abandon their inquiry.\n\nDo these simple checks reveal any bottlenecks in your current site layout?",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-07-wordpress.png",
+    "image_source": "fallback-card-after-error"
   }
 ]
