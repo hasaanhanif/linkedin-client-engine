@@ -148,5 +148,15 @@
     "text": "Founders often view their WordPress site as a finished product once it goes live. In reality, a website is more like a piece of equipment that needs regular calibration to keep serving its purpose. If you are noticing that visitors are not moving through your site as expected, it might not be a lack of traffic, but a friction in the path you have laid out.\n\nYou can perform three quick checks today to see how your site is functioning for your visitors.\n\nFirst, check your mobile navigation. Open your site on your phone and try to reach your primary call to action using only your thumb. If the buttons are too small or the menu is difficult to trigger, you are creating unnecessary resistance.\n\nSecond, review your content hierarchy. Look at your homepage and ask if the most important information is visible without scrolling. For example, if a visitor has to hunt for your service offering, they will likely leave before finding it.\n\nThird, test the speed of your contact forms. If a form takes several seconds to load or fails to provide immediate feedback after submission, users may assume the site is broken and abandon their inquiry.\n\nDo these simple checks reveal any bottlenecks in your current site layout?",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-07-wordpress.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-12-09",
+    "status": "queued",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b18b2c8ee4647a4ea46872a",
+    "due_at": "2026-12-09T09:06:00.000Z",
+    "text": "Most business owners manage their data by checking three different tabs every morning. They look at traffic, then sales, then support tickets. By the time the third tab is open, the context is already lost.\n\nEffective analytics is not about having more data. It is about having the right data in one place.\n\nFor example, imagine a boutique consultancy that tracks leads in a spreadsheet, website clicks in a browser tool, and project hours in a separate app. The owner spends thirty minutes every day manually comparing these sources to see which services are actually profitable. If they pulled these three metrics into a single dashboard, they could see the connection between a specific marketing effort and billable hours in seconds.\n\nTo simplify your view:\n\n1. Identify the three numbers that dictate your weekly success.\n2. Stop tracking anything that does not change your behavior.\n3. Build a single view that displays only those three metrics.\n\nWhat is the one metric you check every single day to gauge how your business is doing?\n\n#DataAnalytics #BusinessEfficiency",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-09-data-analytics.png",
+    "image_source": "fallback-card-after-error"
   }
 ]
