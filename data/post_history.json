@@ -198,5 +198,15 @@
     "text": "Disjointed business systems act like a leaky bucket for growth. When your website, automation layer, and analytics dashboard operate in silos, you lose the ability to see how visitors actually transform into customers.\n\nFor example, if your website contact form sends an email to an inbox, but that contact data never enters your CRM or triggers a follow-up sequence, you are manually bridging gaps that software should handle automatically.\n\nTo tighten your operations, use this three-step checklist:\n\n1. Audit your data flow: Map out exactly where a lead's information goes the moment they click submit on your site.\n2. Centralize triggers: Ensure your website forms communicate directly with your automation platform like n8n, rather than relying on manual data entry.\n3. Align metrics: Configure your analytics to track specific actions that correlate with revenue, rather than vanity metrics like page views.\n\nWhich of these three areas is currently the biggest bottleneck in your daily operations?",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-13-business-systems.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-12-14",
+    "status": "queued",
+    "service": "WordPress",
+    "buffer_post_id": "6b1f89b05f81751efe50a914",
+    "due_at": "2026-12-15T17:22:00.000Z",
+    "text": "There is a common belief that a faster WordPress site is purely about installing a caching plugin or compressing images. While these are necessary steps, they often address the symptoms rather than the architecture of the site itself. A site can be technically fast by measurement but still feel sluggish or confusing to a visitor.\n\nWebsite usability is often hindered by too many background processes running during the initial page load. Every script, third-party tracker, and heavy plugin adds to the weight a browser must process. When a site is overloaded, the visitor is left waiting for elements that do not contribute to their immediate goal.\n\nFor example, imagine a potential customer arriving on a service page. If the page is busy loading social media feeds or heavy animations before the primary call to action, the visitor may lose interest. \n\nTo improve this, try this checklist:\n\n1. Review every active plugin and remove those that do not serve a specific business goal.\n2. Prioritize loading your primary content above the fold before secondary elements.\n3. Ensure your navigation is streamlined so visitors can find what they need in two clicks or less.\n\nWhen was the last time you navigated your own site as if you were a first-time visitor?",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-14-wordpress.png",
+    "image_source": "fallback-card-after-error"
   }
 ]
