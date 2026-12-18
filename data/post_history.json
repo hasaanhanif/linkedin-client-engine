@@ -248,5 +248,16 @@
     "text": "When a WordPress site starts feeling sluggish or clunky, the instinct is often to look for a new plugin to add a feature or a fresh theme to change the aesthetic. But layering new tools on top of an aging foundation is like painting over cracks in a wall. It covers the issue without addressing the structural integrity underneath.\n\nBefore you authorize another update or install, ask your developer or agency this: What is the specific database query impact of this new integration on our page load time?\n\nIt is a simple question that forces a move away from functionality-only thinking and toward performance-conscious development. If the answer is vague, you are likely heading toward unnecessary bloat. A well-built site should prioritize efficiency as much as it prioritizes design. \n\nFor example, if you are adding a complex lead capture form, a developer should be able to explain how the data is handled behind the scenes so it does not stall the initial render of your homepage. \n\nHow do you currently evaluate the technical health of your site before making changes? \n\n#WordPress #WebDevelopment",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-18-wordpress.png",
     "image_source": "fallback-card-after-error"
+  },
+  {
+    "date": "2026-12-18",
+    "status": "queued",
+    "slot": "2026-12-18-US",
+    "service": "WordPress",
+    "buffer_post_id": "6b25208a18f908a548cf7083",
+    "due_at": "2026-12-18T17:00:00.000Z",
+    "text": "Try requesting a quote on your own website with one thumb.\n\nImagine a homeowner looking at a leak under the kitchen sink. They find your plumbing business on Google, tap “Get a quote” and land on a blank message box.\n\nWhat should they type? Do you even cover their ZIP code?\n\nOn a WordPress site, I’d start with a service selector, check the service area, then ask for a callback number. The confirmation should say when someone will respond.\n\nOne last test matters just as much. Submit a request from your phone and check that it reaches the person who handles bookings.\n\nIf you run a local service business, send me your website URL and the job you most want to book. I can suggest where to simplify the quote process.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-18-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
