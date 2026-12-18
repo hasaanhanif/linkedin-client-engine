@@ -60,9 +60,12 @@ def build_prompt(now, history):
     return f"""Write one English LinkedIn post for Muhammad Hasaan Hanif, an independent developer.
 Reach {buyer} in the {market}, using local spelling and familiar business vocabulary.
 Service: {service}. Topic: {focus}. Angle: {angle}. Choose one realistic business moment.
-Make the first line a vivid, short problem a buyer would recognise. Give a specific test,
+Write like a thoughtful practitioner talking to one busy buyer. Your first line must put
+the reader in a specific situation: a customer hesitating at a field, a lost order, a report
+that hides a decision. Pick one. Avoid recycled openings such as "Imagine", "Ever wonder",
+"Most businesses", and "In today's". Include one concrete detail worth saving or sharing. Give a specific test,
 sample wording, or small design change they can try. Explain why it matters to their business.
-Use short, natural paragraphs, 550-950 characters total. Mention {service} naturally.
+Use short, natural paragraphs, 550-950 characters total. Make the relevance to {service} clear. Avoid a stock sales pitch.
 End with one low-pressure next step. Invite an enquiry about a precise deliverable I can build,
 or invite a relevant connection around a concrete problem. Vary the wording and hook.
 No engagement bait, generic AI slogans, filler, emoji, markdown, hashtags, links or fake urgency.
@@ -73,11 +76,28 @@ or statement specific to this problem, max 40 characters. steps is an array of e
 [short action, detail] pairs forming a useful diagnostic diagram that works on its own.
 Each action is 2-4 words (max 22 characters). Each detail is a highly specific instruction
 or example (max 43 characters). Match the caption. Use plain English, no numbering.
+Before finalising, read the post as a prospective buyer. Rewrite any vague line that would
+also fit another service. The image should teach one memorable idea even if nobody opens the
+post. Keep each diagram label concrete, concise and visually distinct. Avoid repeating a CTA.
 Avoid these previous hooks and ideas: {json.dumps(recent, ensure_ascii=False)}"""
 
 
 # Original starting examples, each paired with a concrete visual walkthrough.
 START = {
+    "2026-12-20-US": {
+        "headline": "Which channel books more calls?",
+        "steps": [["Group leads", "Separate search and referrals"], ["Count booked calls", "Compare the same period"], ["Check lead quality", "Look at which calls became work"]],
+        "post": """Would you spend more on the channel that brought in 40 leads or the one that brought in 16?
+
+Imagine a small agency reviewing a month of inquiries. Search brought 40 leads and four booked calls. Referrals brought 16 leads and eight calls.
+
+A dashboard sorted by lead volume puts search first. Sort by booked calls and the story changes.
+
+Before moving any budget, add two more columns for cost and signed work. Give both groups the same time to convert and count each potential customer once.
+
+If your reports stop at form submissions, message me the names of your CRM and analytics tools. I can help you plan a dashboard that follows an inquiry through to a sale."""
+    },
+
     "2026-12-18-US": {
         "headline": "Can a customer get a quote on mobile?",
         "steps": [["Choose a service", "Example: fix a leaking faucet"], ["Check the ZIP code", "Confirm the address is in range"], ["Request a callback", "Show when to expect a reply"]],
@@ -108,7 +128,7 @@ If this happens at your agency, I’d be happy to talk through a full-stack buil
     },
     "2026-12-19-US": {
         "headline": "One lead. Two sales calls?",
-        "steps": [["Find a match", "Check the CRM for the same email"], ["Compare the request", "Separate a retry from a new job"], ["Alert one owner", "Route uncertain matches for review"]],
+        "steps": [["Find a match", "Look up the email in your CRM"], ["Compare the request", "Retry or a new job?"], ["Alert one owner", "Flag unclear cases for review"]],
         "post": """A prospect submits your form twice. Do two sales reps call them?
 
 Here’s a quick test for a service business. Send the same sample inquiry twice, then submit a different request using the same email address.
@@ -195,6 +215,110 @@ def diagram(path, service, headline, steps, seq):
         raise ValueError("Headline will not fit")
     for i, row in enumerate(rows):
         line(62, 302 + (i-(len(rows)-1)/2)*size*1.08, row, size, 954)
+    def finish():
+        d.line((65, 1208, 1015, 1208), fill=sub, width=2)
+        line(65, 1274, "Muhammad Hasaan Hanif", 33, 550)
+        line(1015, 1274, "Connect on LinkedIn", 29, 370, sub, False, "rm")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        img.save(path, optimize=True)
+
+    def panel(box, colour, radius=30):
+        d.rounded_rectangle(box, radius, fill=colour)
+
+    def arrow(x, y, colour):
+        d.line((x-24, y, x+22, y), fill=colour, width=6)
+        d.line((x+4, y-18, x+22, y, x+4, y+18), fill=colour, width=6)
+
+    if path.stem == "2026-12-18-US":
+        # A functional wireframe for the mobile quote journey.
+        panel((85, 501, 1012, 1156), "#081e21", 49)
+        panel((67, 483, 994, 1138), paper, 49)
+        panel((431, 508, 630, 521), ink, 7)
+        line(122, 589, "Request a quote", 56, 630, ink)
+        line(935, 589, "DEMO", 27, 150, "#416466", True, "rm")
+        line(122, 687, "What needs fixing?", 33, 750, ink)
+        panel((122, 729, 938, 815), "#e1ebe7", 17)
+        line(153, 771, "Leaking faucet", 38, 610, ink, False)
+        d.line((851, 762, 869, 780, 887, 762), fill=ink, width=5)
+        line(122, 879, "Service ZIP code", 33, 740, ink)
+        panel((122, 921, 382, 1040), "#e1ebe7", 20)
+        line(252, 981, "10001", 46, 212, ink, True, "mm")
+        panel((407, 921, 938, 1040), accent, 20)
+        line(448, 981, "Check coverage", 39, 370, ink)
+        arrow(868, 981, ink)
+        line(124, 1086, "Next step: choose a callback time", 30, 800, "#3c585a", False)
+        return finish()
+
+    if path.stem == "2026-12-19-UK":
+        # Illustrate the version history the post proposes.
+        line(66, 514, "EXAMPLE   /   CLIENT PROOF PORTAL", 29, 906, sub)
+        for n, (version, status, shade) in enumerate([
+            ("Proof_v2.pdf", "Replaced", "#e3e6eb"), ("Proof_v3.pdf", "Approved", "#aff2c9")
+        ]):
+            y = 565+n*203
+            panel((65, y, 1015, y+177), card, 28)
+            panel((98, y+23, 212, y+154), [ink,"#284c44"][n], 9)
+            d.ellipse((116, y+46, 192, y+122), fill=[accent,"#bef065"][n])
+            d.polygon([(100, y+147),(155, y+84),(210,y+147)], fill=paper)
+            line(244, y+66, version, 45, 405, ink)
+            line(244, y+124, ["Thursday","Friday"][n], 32, 385, sub, False)
+            panel((677, y+47, 974, y+130), shade, 42)
+            line(826, y+89, status, 35, 255, ink, True, "mm")
+        panel((65, 1000, 1015, 1136), ink)
+        line(116,1067,"New edit?",43,300,paper)
+        arrow(444,1068,accent)
+        line(533,1067,"Request approval",42,438,paper)
+        return finish()
+
+    if path.stem == "2026-12-19-US" or (seq % 5 == 1 and service == "n8n AI Automation" and all(len(pair[1]) <= 34 and len(pair[0]) <= 19 for pair in steps)):
+        # Flow nodes use the exact decisions described in the copy.
+        for i, (label, detail) in enumerate(steps):
+            y = 577+i*236
+            x = 82 if i != 1 else 245
+            if i < 2:
+                start, end = (202, 880) if not i else (880, 202)
+                d.line((start,y+72,start,y+118,end,y+118,end,y+160),fill=fg,width=6)
+                d.polygon([(end-18,y+146),(end+18,y+146),(end,y+168)],fill=fg)
+            panel((x,y-82,x+753,y+82), accent if i == 1 else card, 31)
+            if i == 1:
+                d.polygon([(x+73,y-37),(x+110,y),(x+73,y+37),(x+36,y)],fill=ink)
+                line(x+73,y,"?",35,50,accent,True,"mm")
+            else:
+                d.ellipse((x+39,y-34,x+107,y+34),fill=accent)
+                arrow(x+73,y,ink)
+            line(x+144,y-28,label,46,584,ink if i == 1 else fg)
+            line(x+144,y+31,detail,32,588,ink if i == 1 else sub,False)
+        return finish()
+
+    if path.stem == "2026-12-20-US":
+        line(67, 503, "ILLUSTRATIVE DATA   /   BOOKED CALLS", 30, 937, sub)
+        for i, (src, leads, calls) in enumerate([("Search", 40, 4), ("Referrals", 16, 8)]):
+            y = 578+214*i
+            line(65, y, src, 45, 360)
+            line(1014, y, f"{calls} calls from {leads} leads", 36, 575, fg, False, "rm")
+            panel((65,y+53,1014,y+128),card,18)
+            panel((65,y+53,65+int(949*calls/leads),y+128),accent,18)
+            line(65+int(949*calls/leads)+22,y+92,f"{calls/leads:.0%}",35,124,fg)
+        line(66,1050,"Call booking rate",51,900)
+        line(67,1123,"Booked calls divided by inquiries",39,930,sub,False)
+        return finish()
+
+    if seq % 5 in (0, 3):
+        # A browser-style checklist for web projects and dashboard reviews.
+        panel((80,514,1015,1145), accent, 43)
+        panel((62,496,997,1127), card, 43)
+        for pos in [115,151,187]:
+            d.ellipse((pos,538,pos+19,557),fill=fg)
+        line(948,548,"PROJECT CHECKLIST",27,460,sub,True,"rm")
+        d.line((62,600,995,600), fill=sub, width=2)
+        for i, (label, detail) in enumerate(steps):
+            y = 686+167*i
+            panel((108,y-40,188,y+40),accent,20)
+            d.line((126,y,142,y+17,170,y-16),fill=ink,width=7)
+            line(224,y-28,label,48,730)
+            line(225,y+32,detail,35,729,sub,False)
+        return finish()
+
     for i, (label, detail) in enumerate(steps):
         y = 593 + i*228
         offset = i*42 if seq % 3 == 1 else 0
@@ -215,11 +339,7 @@ def diagram(path, service, headline, steps, seq):
         line(cx, y, f"0{i+1}", 41, 92, ink, anchor="mm")
         line(x+175, y-30, label, 55, 800-x)
         line(x+177, y+36, detail, 37, 800-x, sub, False)
-    d.line((65, 1208, 1015, 1208), fill=sub, width=2)
-    line(65, 1274, "Muhammad Hasaan Hanif", 33, 550)
-    line(1015, 1274, "Connect on LinkedIn", 29, 370, sub, False, "rm")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path, optimize=True)
+    finish()
 
 
 def prepare(when, key, history):
