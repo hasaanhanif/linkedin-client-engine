@@ -270,5 +270,16 @@
     "text": "A client replies “Approved” on Friday. On Monday, the team spots two different PDFs in the email thread.\n\nWhich one goes to print?\n\nFor a design studio, that’s a useful test of whether a client portal is worth building. Start with one job and trace how a proof moves from upload to sign-off.\n\nA small web app could show the latest proof, save each decision against its version and flag any change made after approval. The production team would see exactly which file was cleared.\n\nIf this happens at your agency, I’d be happy to talk through a full-stack build. Send me the step where your team usually has to chase a decision.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-19-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-19",
+    "status": "queued",
+    "slot": "2026-12-19-US",
+    "service": "n8n AI Automation",
+    "buffer_post_id": "6b25209d60466eaf3e6e1604",
+    "due_at": "2026-12-19T17:00:00.000Z",
+    "text": "A prospect submits your form twice. Do two sales reps call them?\n\nHere’s a quick test for a service business. Send the same sample inquiry twice, then submit a different request using the same email address.\n\nCheck your CRM. You want one contact, a record of both real requests and a clear owner for each next step.\n\nIn n8n, I’d check the submission ID first, then look up the contact. An AI step can summarize the request for a rep. If the match is unclear, let someone review it before merging records or sending a reply.\n\nWant to connect your WordPress form to your CRM? Message me the two tools you use and where duplicate work starts.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-19-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
