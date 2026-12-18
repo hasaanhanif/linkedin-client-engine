@@ -1,10 +1,6 @@
-"""Generate an evergreen expert LinkedIn post and (optionally) enqueue on Buffer.
-
-Enhancement: can optionally generate an AI image, publish it to GitHub Pages, and
-attach the image URL to the Buffer post.
-"""
+"""Schedule two distinct illustrated LinkedIn posts per day through Buffer."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone, date
 from difflib import SequenceMatcher
 import json
 import os
@@ -14,38 +10,21 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 
-from common import (
-    buffer_graphql,
-    generate_image_with_hf,
-    generate_with_gemini,
-    required,
-    save_text_card,
-)
+from common import buffer_graphql, generate_with_gemini, required
 
 ROOT = Path(__file__).resolve().parent.parent
 HISTORY = ROOT / "data" / "post_history.json"
 DOCS_MEDIA = ROOT / "docs" / "media"
 LOCAL_TZ = ZoneInfo("Asia/Karachi")
+SLOTS = [("UK", "Europe/London", 9), ("US", "America/New_York", 12)]
 SERVICES = [
-    ("WordPress", "website conversion, speed, or usability for business owners"),
-    ("n8n AI Automation", "one practical workflow that reduces repetitive operations"),
-    ("Data Analytics", "better decisions with a simple dashboard or metric"),
-    ("Full-Stack Web Development", "when to build a custom web application"),
-    ("WordPress", "a diagnostic checklist or mistake to avoid"),
-    ("n8n AI Automation", "a customer support or lead management automation example"),
-    ("Business Systems", "connect website, automation, and analytics for growth"),
+    ("WordPress", ["mobile quote requests", "product page delivery details", "service area pages", "failed form notifications", "booking availability", "checkout friction", "site speed", "trust on a landing page"]),
+    ("n8n AI Automation", ["routing enquiries with human review", "duplicate CRM entries", "brief extraction", "support escalation", "missed follow-ups", "appointment reminders", "order exceptions", "handover notes"]),
+    ("Data Analytics", ["lead quality by source", "quote acceptance", "booked versus attended calls", "repeat orders", "profit by product", "ageing deals", "capacity planning", "campaign tracking"]),
+    ("Full-Stack Development", ["client approval portals", "booking conflicts", "stock availability", "order tracking", "permissions for client files", "a searchable catalogue", "project handoffs", "customer onboarding"]),
 ]
-ANGLES = [
-    "3 practical checks a founder can perform today",
-    "a misconception and what to do instead",
-    "a step-by-step decision framework",
-    "a short hypothetical example clearly marked as hypothetical",
-    "an overlooked bottleneck and a low-cost fix",
-    "what to prioritize before buying software",
-    "a concrete question to ask a developer or agency",
-    "a lesson from common implementation mistakes, no personal anecdotes",
-]
-
+BUYERS = ["a design agency owner", "a local home services director", "a small online shop owner", "a B2B services founder", "a training provider", "a specialist distributor", "a consultancy owner"]
+ANGLES = ["a five-minute diagnostic", "a before/after example", "a costly exception to test", "a decision between two designs", "a small prototype to try", "a simple buying checklist"]
 
 def load_history():
     if not HISTORY.exists():
@@ -61,52 +40,86 @@ def save_history(rows):
     HISTORY.write_text(json.dumps(rows[-100:], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def slot_number(now):
+    return int(now.astimezone(LOCAL_TZ).hour >= 18)
+
+
 def choose_topic(now):
-    service, focus = SERVICES[now.weekday()]
-    angle = ANGLES[(now.timetuple().tm_yday // 7 + now.weekday()) % len(ANGLES)]
-    return service, focus, angle
+    day = (now.date() - date(2026, 11, 16)).days
+    slot = slot_number(now)
+    index = (day + 2 * (day // 28 + slot)) % 4
+    service, topics = SERVICES[index]
+    return service, topics[(day // 4 + slot * 3) % len(topics)], ANGLES[(day // 2 + slot) % len(ANGLES)]
 
 
 def build_prompt(now, history):
     service, focus, angle = choose_topic(now)
-    recent = [item.get("text", "")[:200] for item in history[-12:]]
-    return f"""You are a sharp LinkedIn B2B copywriter for a developer helping founders, consultants,
-small-business owners, agencies and e-commerce owners in the USA, UK, Canada and Australia.
-The writer works in WordPress, full-stack web development, data analytics and n8n AI automation.
-Today: {now.date().isoformat()}. Today's topic: {service}. Focus: {focus}. Angle: {angle}.
+    market = SLOTS[slot_number(now)][0]
+    buyer = BUYERS[(now.toordinal() + 3 * slot_number(now)) % len(BUYERS)]
+    recent = [item.get("text", "")[:140] for item in history[-18:]]
+    return f"""Write one English LinkedIn post for Muhammad Hasaan Hanif, an independent developer.
+Reach {buyer} in the {market}, using local spelling and familiar business vocabulary.
+Service: {service}. Topic: {focus}. Angle: {angle}. Choose one realistic business moment.
+Make the first line a vivid, short problem a buyer would recognise. Give a specific test,
+sample wording, or small design change they can try. Explain why it matters to their business.
+Use short, natural paragraphs, 550-950 characters total. Mention {service} naturally.
+End with one low-pressure next step. Invite an enquiry about a precise deliverable I can build,
+or invite a relevant connection around a concrete problem. Vary the wording and hook.
+No engagement bait, generic AI slogans, filler, emoji, markdown, hashtags, links or fake urgency.
+NEVER invent clients, proof, personal history, case studies, numbers, testimonials, results,
+prices, guarantees or credentials. Clearly frame examples as hypothetical. No sensitive data.
+Return only JSON with keys post, headline, steps. headline is an intriguing 3-7 word question
+or statement specific to this problem, max 40 characters. steps is an array of exactly three
+[short action, detail] pairs forming a useful diagnostic diagram that works on its own.
+Each action is 2-4 words (max 22 characters). Each detail is a highly specific instruction
+or example (max 43 characters). Match the caption. Use plain English, no numbering.
+Avoid these previous hooks and ideas: {json.dumps(recent, ensure_ascii=False)}"""
 
-Write ONE publish-ready LinkedIn post, 650–1250 characters, useful to prospective paying clients.
-Return ONLY a JSON object with these string fields: 'post', 'image_prompt', 'image_title'.
 
-Rules for post:
-- Begin with a specific pain point or observation, not clickbait.
-- Teach one usable technique or practical checklist, with a concrete action.
-- Conversational professional English, short paragraphs, no markdown bold/asterisks.
-- 0–2 relevant hashtags max. Vary hooks, openings, rhythm and structure.
-- End with a natural question or gentle CTA; don't pitch aggressively every time.
-- NEVER invent clients, projects, revenue, conversion rates, testimonials, case studies,
-  statistics, technical audits, research, first-hand experiences, or business outcomes.
-- Don't write 'I built', 'my client', 'we increased', or imply personal experience not supplied.
-- Avoid specific numbers claiming measured improvements and avoid all unverified claims.
-- If you use an example, say 'For example' and clearly describe a hypothetical scenario.
-- No URLs, no placeholder text, no fake quotations. No guaranteed results.
-- Focus on business outcomes, not jargon; don't claim AI replaces human judgment.
+# Original starting examples, each paired with a concrete visual walkthrough.
+START = {
+    "2026-12-18-US": {
+        "headline": "Can a customer get a quote on mobile?",
+        "steps": [["Choose a service", "Example: fix a leaking faucet"], ["Check the ZIP code", "Confirm the address is in range"], ["Request a callback", "Show when to expect a reply"]],
+        "post": """Try requesting a quote on your own website with one thumb.
 
-Rules for image_prompt:
-- Create a prompt for a professional LinkedIn image related to the topic.
-- No text inside the image.
-- Clean editorial or modern business style, suitable for LinkedIn.
-- Mention the business subject clearly, e.g. laptop website audit, automation workflow, analytics dashboard, developer desk, founder reviewing site, etc.
-- Avoid brand logos and copyrighted characters.
-- Keep it visually relevant to the post.
+Imagine a homeowner looking at a leak under the kitchen sink. They find your plumbing business on Google, tap “Get a quote” and land on a blank message box.
 
-Rules for image_title:
-- 2 to 5 words maximum.
-- Suitable for use on a fallback branded card.
+What should they type? Do you even cover their ZIP code?
 
-Do not repeat any recent openings or topics from these posts:
-{json.dumps(recent, ensure_ascii=False)}
-"""
+On a WordPress site, I’d start with a service selector, check the service area, then ask for a callback number. The confirmation should say when someone will respond.
+
+One last test matters just as much. Submit a request from your phone and check that it reaches the person who handles bookings.
+
+If you run a local service business, send me your website URL and the job you most want to book. I can suggest where to simplify the quote process."""
+    },
+    "2026-12-19-UK": {
+        "headline": "Which design did they approve?",
+        "steps": [["Show one version", "Open the current proof, with its date"], ["Record the decision", "Tie approval to that exact version"], ["Lock the handover", "Flag later edits for a fresh review"]],
+        "post": """A client replies “Approved” on Friday. On Monday, the team spots two different PDFs in the email thread.
+
+Which one goes to print?
+
+For a design studio, that’s a useful test of whether a client portal is worth building. Start with one job and trace how a proof moves from upload to sign-off.
+
+A small web app could show the latest proof, save each decision against its version and flag any change made after approval. The production team would see exactly which file was cleared.
+
+If this happens at your agency, I’d be happy to talk through a full-stack build. Send me the step where your team usually has to chase a decision."""
+    },
+    "2026-12-19-US": {
+        "headline": "One lead. Two sales calls?",
+        "steps": [["Find a match", "Check the CRM for the same email"], ["Compare the request", "Separate a retry from a new job"], ["Alert one owner", "Route uncertain matches for review"]],
+        "post": """A prospect submits your form twice. Do two sales reps call them?
+
+Here’s a quick test for a service business. Send the same sample inquiry twice, then submit a different request using the same email address.
+
+Check your CRM. You want one contact, a record of both real requests and a clear owner for each next step.
+
+In n8n, I’d check the submission ID first, then look up the contact. An AI step can summarize the request for a rep. If the match is unclear, let someone review it before merging records or sending a reply.
+
+Want to connect your WordPress form to your CRM? Message me the two tools you use and where duplicate work starts."""
+    },
+}
 
 
 def validate_post(text, history):
@@ -115,9 +128,9 @@ def validate_post(text, history):
     text = text.strip()
     if len(text) < 450 or len(text) > 1700:
         raise ValueError(f"Post length {len(text)} outside safe range 450–1700 characters")
-    if any(x in text.lower() for x in ("[your", "[company", "lorem ipsum", "```", "as an ai", "my client", "our client", "i built", "i helped")):
+    if text.lower().startswith("our client") or any(x in text.lower() for x in ("[your", "[company", "lorem ipsum", "```", "as an ai", "my client", " our client", "i built", "i helped")):
         raise ValueError("Post contains unverified anecdote or placeholder; review required")
-    if re.search(r"(?:\d+(?:\.\d+)?\s*%|\$\s*\d+|\d+x)", text, re.IGNORECASE):
+    if re.search(r"(?:\d+(?:\.\d+)?\s*%|\$\s*\d+|\b\d+x\b)", text, re.IGNORECASE):
         raise ValueError("Post makes an unverified quantified claim; review required")
     for prior in history[-30:]:
         old = prior.get("text", "")
@@ -131,30 +144,103 @@ def media_url_for(path: Path):
     return f"https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/{rel}"
 
 
-def maybe_generate_image(date_str, service, image_prompt, image_title):
-    enabled = os.environ.get("ENABLE_POST_IMAGE", "true").lower() == "true"
-    if not enabled:
-        return None, None
-    DOCS_MEDIA.mkdir(parents=True, exist_ok=True)
-    safe = re.sub(r"[^a-z0-9]+", "-", service.lower()).strip("-")
-    out = DOCS_MEDIA / f"{date_str}-{safe}.png"
-    source = "fallback-card"
-    try:
-        hf_token = os.environ.get("HF_TOKEN", "").strip()
-        if hf_token:
-            model = os.environ.get("HF_IMAGE_MODEL", "black-forest-labs/FLUX.1-schnell").strip()
-            generate_image_with_hf(image_prompt, out, hf_token, model)
-            source = f"hf:{model}"
+def diagram(path, service, headline, steps, seq):
+    """Render exact workflow labels and sequence at a mobile-readable scale."""
+    from PIL import Image, ImageDraw, ImageFont
+    if len(steps) != 3 or not headline or len(headline) > 52:
+        raise ValueError("Expected a short headline and three actions")
+    for pair in steps:
+        if len(pair) != 2 or not all(isinstance(s, str) and s.strip() and "\n" not in s for s in pair):
+            raise ValueError("Malformed diagram step")
+    ink, paper = "#101a2b", "#f9f8f1"
+    bg, fg, accent, card, sub = [
+        (ink, paper, "#c9fa58", "#1d2c43", "#d2deef"),
+        ("#f7f2e9", ink, "#ff9769", "#ffffff", "#465069"),
+        ("#122f31", "#fbf6df", "#7ce4cf", "#204442", "#cdf3df"),
+        ("#eeeeff", ink, "#a99bff", "#ffffff", "#45446a"),
+    ][seq % 4]
+    img = Image.new("RGB", (1080, 1350), bg)
+    d = ImageDraw.Draw(img)
+
+    def font(size, bold=True):
+        return ImageFont.truetype("DejaVuSans" + ("-Bold" if bold else "") + ".ttf", size)
+
+    def line(x, y, text, size, limit, color=fg, bold=True, anchor="lm"):
+        while size >= 27:
+            f = font(size, bold)
+            if d.textlength(text, font=f) <= limit:
+                d.text((x, y), text, font=f, fill=color, anchor=anchor)
+                return
+            size -= 1
+        raise ValueError("Caption too long for graphic")
+
+    d.rounded_rectangle((65, 58, 122, 115), 16, fill=accent)
+    for i in range(3):
+        d.rounded_rectangle((77+i*12, 90-8*i, 84+i*12, 101), 3, fill=ink)
+    line(143, 87, service.upper(), 30, 650)
+    line(1014, 87, "FIELD NOTES", 27, 235, sub, anchor="rm")
+    words = headline.split()
+    for size in range(98, 53, -2):
+        f = font(size)
+        rows = [""]
+        for word in words:
+            candidate = (rows[-1] + " " + word).strip()
+            if d.textlength(candidate, font=f) <= 948:
+                rows[-1] = candidate
+            else:
+                rows.append(word)
+        if len(rows) <= 3 and max(d.textlength(t, font=f) for t in rows) <= 948:
+            break
+    else:
+        raise ValueError("Headline will not fit")
+    for i, row in enumerate(rows):
+        line(62, 302 + (i-(len(rows)-1)/2)*size*1.08, row, size, 954)
+    for i, (label, detail) in enumerate(steps):
+        y = 593 + i*228
+        offset = i*42 if seq % 3 == 1 else 0
+        x = 65 + offset
+        if seq % 3 == 2:
+            d.line((65, y-103, 1015, y-103), fill=sub, width=2)
         else:
-            save_text_card(out, image_title, service)
-    except Exception as exc:
-        print(f"WARNING: AI image generation failed ({exc}). Using local branded card fallback.")
-        save_text_card(out, image_title, service)
-        source = "fallback-card-after-error"
-    return out, source
+            d.rounded_rectangle((x, y-94, 1015, y+94), 32, fill=card)
+        cx = x+88
+        if seq % 3 == 0:
+            if i < 2:
+                d.line((cx,y+45,cx,y+134), fill=accent, width=5)
+            if i > 0:
+                d.line((cx,y-94,cx,y-45), fill=accent, width=5)
+            d.ellipse((cx-51,y-51,cx+51,y+51), fill=accent)
+        else:
+            d.rounded_rectangle((cx-51,y-51,cx+51,y+51), 22, fill=accent)
+        line(cx, y, f"0{i+1}", 41, 92, ink, anchor="mm")
+        line(x+175, y-30, label, 55, 800-x)
+        line(x+177, y+36, detail, 37, 800-x, sub, False)
+    d.line((65, 1208, 1015, 1208), fill=sub, width=2)
+    line(65, 1274, "Muhammad Hasaan Hanif", 33, 550)
+    line(1015, 1274, "Connect on LinkedIn", 29, 370, sub, False, "rm")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, optimize=True)
 
 
-def create_buffer_post(text, channel_id, image_url=None):
+def prepare(when, key, history):
+    service = choose_topic(when)[0]
+    path = DOCS_MEDIA / (key + ".png")
+    for attempt in range(3):
+        try:
+            result = START.get(key) or generate_with_gemini(build_prompt(when, history))
+            text = validate_post(result["post"], history)
+            if re.search(r"https?://|www\.|guaranteed|\d+%|\[insert|\*\*|£\d", text, re.I):
+                raise ValueError("Review copy before sending")
+            headline = result["headline"].strip()
+            diagram(path, service, headline, result["steps"], when.toordinal() + 2*slot_number(when))
+            return text, path
+        except (ValueError, KeyError, TypeError, RuntimeError):
+            if attempt == 2 or key in START:
+                raise
+            time.sleep(6 * (attempt + 1))
+
+
+def create_buffer_post(text, channel_id, image_url, due):
     query = """mutation CreatePost($input: CreatePostInput!) {
       createPost(input: $input) {
         ... on PostActionSuccess { post { id text dueAt assets { id mimeType } } }
@@ -165,7 +251,8 @@ def create_buffer_post(text, channel_id, image_url=None):
         "text": text,
         "channelId": channel_id,
         "schedulingType": "automatic",
-        "mode": "addToQueue",
+        "mode": "customScheduled",
+        "dueAt": due,
     }
     if image_url:
         payload["assets"] = [{"image": {"url": image_url}}]
@@ -189,55 +276,67 @@ def commit_docs_media():
     subprocess.run(["git", "push", "origin", f"HEAD:{branch}"], check=True)
 
 
+def record(history):
+    save_history(history)
+    subprocess.run(["git", "add", "data/post_history.json"], check=True)
+    subprocess.run(["git", "commit", "-m", "Record scheduled LinkedIn post"], check=True)
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    subprocess.run(["git", "pull", "--rebase", "origin", branch], check=True)
+    subprocess.run(["git", "push", "origin", f"HEAD:{branch}"], check=True)
+
+
+def upcoming(now):
+    for offset in range(3):
+        target = now.date() + timedelta(days=offset)
+        for market, tz, hour in SLOTS:
+            when = datetime.combine(target, datetime.min.time(), ZoneInfo(tz)).replace(hour=hour)
+            when = when.astimezone(LOCAL_TZ)
+            if timedelta(minutes=25) < when-now <= timedelta(hours=36):
+                yield when, f"{target.isoformat()}-{market}"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["preview", "publish"], default="preview")
-    args = parser.parse_args()
-    now = datetime.now(LOCAL_TZ)
+    publish = parser.parse_args().mode == "publish"
+    if publish:
+        if os.environ.get("AUTO_POST_ENABLED", "false").lower() != "true":
+            raise RuntimeError("Publishing is switched off")
+        channel = required("BUFFER_CHANNEL_ID")
+        from hashlib import sha256
+        if sha256(channel.encode()).hexdigest() != "bc4a93a2f0b65d613b18c4f885b64732bc6719c25124191cdfd5676897d743d4":
+            raise RuntimeError("Unexpected channel. Check LinkedIn destination.")
     history = load_history()
-    date = now.date().isoformat()
-    if any(x.get("date") == date and x.get("status") == "queued" for x in history):
-        print(f"Already queued a post on {date} (Asia/Karachi). Nothing to do.")
-        return
-    result = generate_with_gemini(build_prompt(now, history))
-    post = validate_post(result.get("post"), history)
-    service = choose_topic(now)[0]
-    image_prompt = (result.get("image_prompt") or "").strip()
-    image_title = (result.get("image_title") or service).strip()[:60]
-    print("--- LINKEDIN POST PREVIEW ---")
-    print(post)
-    print("--- END PREVIEW ---")
-    if image_prompt:
-        print("Image prompt:", image_prompt)
-    if args.mode == "preview":
-        print("PREVIEW ONLY: Buffer not contacted, no history committed.")
-        return
-    if os.environ.get("AUTO_POST_ENABLED", "false").lower() != "true":
-        print("AUTO_POST_ENABLED is not true; nothing published. Set repository variable after review.")
-        return
-    image_url = None
-    image_source = None
-    image_path, image_source = maybe_generate_image(date, service, image_prompt, image_title)
-    if image_path:
+    failed = []
+    for when, key in upcoming(datetime.now(LOCAL_TZ)):
+        due = when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        if any(row.get("slot") == key or row.get("due_at") == due for row in history):
+            continue
+        try:
+            text, path = prepare(when, key, history)
+        except Exception as exc:
+            print("Unable to prepare", key, type(exc).__name__)
+            failed.append(key)
+            continue
+        print(key, due, text, sep="\n")
+        if not publish:
+            continue
         commit_docs_media()
-        image_url = media_url_for(image_path)
-        print(f"Media prepared: {image_url}")
-        time.sleep(3)
-    channel_id = required("BUFFER_CHANNEL_ID")
-    created = create_buffer_post(post, channel_id, image_url=image_url)
-    history.append({
-        "date": date,
-        "status": "queued",
-        "service": service,
-        "buffer_post_id": created["id"],
-        "due_at": created.get("dueAt"),
-        "text": post,
-        "image_url": image_url,
-        "image_source": image_source,
-    })
-    save_history(history)
-    print(f"SUCCESS: post {created['id']} queued in Buffer for LinkedIn.")
-    print("IMPORTANT: Buffer posts at the next configured posting slot, not necessarily when GitHub runs.")
+        url = media_url_for(path)
+        time.sleep(6)
+        created = create_buffer_post(text, channel, url, due)
+        history.append({
+            "date": when.date().isoformat(), "status": "queued", "slot": key,
+            "service": choose_topic(when)[0], "buffer_post_id": created["id"],
+            "due_at": created.get("dueAt"), "text": text, "image_url": url,
+            "image_source": "workflow-diagram",
+        })
+        record(history)
+        if not created.get("assets"):
+            raise RuntimeError("Review missing image in Buffer before publishing")
+        print("Queued with image:", key, created.get("dueAt"))
+    if failed:
+        raise RuntimeError("Check skipped slots: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
