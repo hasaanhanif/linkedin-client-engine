@@ -292,5 +292,16 @@
     "text": "Your potential client is standing at a train station, trying to request a quote on your site with one thumb while juggling a coffee. They hit the phone number field and the keyboard layout doesn't switch to numbers. They hit the email field and the autocorrect capitalises the first letter, invalidating the entry. They drop off.\n\nFriction in mobile forms isn't just a design nuisance; it is a direct leak in your conversion funnel. For WordPress agencies, the fix is rarely a complex plugin. It is about standardising input attributes so the browser knows exactly which keyboard to serve.\n\nIf you want to see if your client sites are losing leads to bad mobile UX, try this quick check.\n\nI build custom form logic for WordPress sites that removes these small, silent barriers. If you have a project where form abandonment is a known issue, let me know.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-20-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-20",
+    "status": "queued",
+    "slot": "2026-12-20-US",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b26de5a8853afb10be21ae1",
+    "due_at": "2026-12-20T17:00:00.000Z",
+    "text": "Would you spend more on the channel that brought in 40 leads or the one that brought in 16?\n\nImagine a small agency reviewing a month of inquiries. Search brought 40 leads and four booked calls. Referrals brought 16 leads and eight calls.\n\nA dashboard sorted by lead volume puts search first. Sort by booked calls and the story changes.\n\nBefore moving any budget, add two more columns for cost and signed work. Give both groups the same time to convert and count each potential customer once.\n\nIf your reports stop at form submissions, message me the names of your CRM and analytics tools. I can help you plan a dashboard that follows an inquiry through to a sale.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-20-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
