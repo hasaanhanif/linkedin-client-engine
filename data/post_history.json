@@ -281,5 +281,16 @@
     "text": "A prospect submits your form twice. Do two sales reps call them?\n\nHere’s a quick test for a service business. Send the same sample inquiry twice, then submit a different request using the same email address.\n\nCheck your CRM. You want one contact, a record of both real requests and a clear owner for each next step.\n\nIn n8n, I’d check the submission ID first, then look up the contact. An AI step can summarize the request for a rep. If the match is unclear, let someone review it before merging records or sending a reply.\n\nWant to connect your WordPress form to your CRM? Message me the two tools you use and where duplicate work starts.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-19-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-20",
+    "status": "queued",
+    "slot": "2026-12-20-UK",
+    "service": "WordPress",
+    "buffer_post_id": "6b26de4cc7a6e541bde61dd5",
+    "due_at": "2026-12-20T09:00:00.000Z",
+    "text": "Your potential client is standing at a train station, trying to request a quote on your site with one thumb while juggling a coffee. They hit the phone number field and the keyboard layout doesn't switch to numbers. They hit the email field and the autocorrect capitalises the first letter, invalidating the entry. They drop off.\n\nFriction in mobile forms isn't just a design nuisance; it is a direct leak in your conversion funnel. For WordPress agencies, the fix is rarely a complex plugin. It is about standardising input attributes so the browser knows exactly which keyboard to serve.\n\nIf you want to see if your client sites are losing leads to bad mobile UX, try this quick check.\n\nI build custom form logic for WordPress sites that removes these small, silent barriers. If you have a project where form abandonment is a known issue, let me know.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-20-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
