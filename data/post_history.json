@@ -303,5 +303,16 @@
     "text": "Would you spend more on the channel that brought in 40 leads or the one that brought in 16?\n\nImagine a small agency reviewing a month of inquiries. Search brought 40 leads and four booked calls. Referrals brought 16 leads and eight calls.\n\nA dashboard sorted by lead volume puts search first. Sort by booked calls and the story changes.\n\nBefore moving any budget, add two more columns for cost and signed work. Give both groups the same time to convert and count each potential customer once.\n\nIf your reports stop at form submissions, message me the names of your CRM and analytics tools. I can help you plan a dashboard that follows an inquiry through to a sale.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-20-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-21",
+    "status": "queued",
+    "slot": "2026-12-21-UK",
+    "service": "n8n AI Automation",
+    "buffer_post_id": "6b283291f2c012c1b7798e1e",
+    "due_at": "2026-12-21T09:00:00.000Z",
+    "text": "A homeowner finishes your contact form, but the confirmation page hangs for five seconds. They assume it failed and submit it again. Now your team has two duplicate jobs, two sets of notifications, and one confused customer.\n\nAutomation shouldn't just move data; it should act as a gatekeeper. Using n8n, I build workflows that route enquiries into a staging area first. Instead of automatically pushing every lead into your CRM, the system flags potential duplicates and pauses for a human to review the entry before it hits your active job list.\n\nThis simple human-in-the-loop step prevents messy data and saves your team from calling the same lead twice. It turns your automation from a blind pipe into a managed process. You keep control of the quality while the heavy lifting happens in the background.\n\nIf you want to see how a staging workflow could stop the duplicate entry problem in your office, send me a message.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-21-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
