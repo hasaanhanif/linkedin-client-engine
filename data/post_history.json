@@ -314,5 +314,16 @@
     "text": "A homeowner finishes your contact form, but the confirmation page hangs for five seconds. They assume it failed and submit it again. Now your team has two duplicate jobs, two sets of notifications, and one confused customer.\n\nAutomation shouldn't just move data; it should act as a gatekeeper. Using n8n, I build workflows that route enquiries into a staging area first. Instead of automatically pushing every lead into your CRM, the system flags potential duplicates and pauses for a human to review the entry before it hits your active job list.\n\nThis simple human-in-the-loop step prevents messy data and saves your team from calling the same lead twice. It turns your automation from a blind pipe into a managed process. You keep control of the quality while the heavy lifting happens in the background.\n\nIf you want to see how a staging workflow could stop the duplicate entry problem in your office, send me a message.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-21-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-21",
+    "status": "queued",
+    "slot": "2026-12-21-US",
+    "service": "Full-Stack Development",
+    "buffer_post_id": "6b28329c1ade8fa540bcf77c",
+    "due_at": "2026-12-21T17:00:00.000Z",
+    "text": "A customer reaches your order tracking page, enters their number, and sees a spinning wheel for ten seconds before a generic status appears. In that window, they are already opening a new tab to email your support team. \n\nThis friction is a full-stack development problem. It happens when your frontend interface waits on multiple legacy database queries to assemble a single status string. \n\nIf you want to diagnose this, try a five-minute test. Open your network tab while tracking a live order. If you see more than three distinct requests firing to separate endpoints, you are forcing your customer to wait for your infrastructure to talk to itself. \n\nConsolidating these into a single, optimized API response can turn a ten-second wait into an instant update. This reduces support volume and keeps the customer within your ecosystem. \n\nIf you are seeing slow response times on your tracking portal, let me know. I can help you streamline your data architecture.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-21-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
