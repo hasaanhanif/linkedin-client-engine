@@ -347,5 +347,16 @@
     "text": "A customer reaches your booking calendar, stares at the time slots for five seconds, and closes the tab. They were ready to hire you, but your WordPress site forced them to guess if a slot was actually available or just a placeholder.\n\nI recently overhauled a booking flow where the calendar updated availability only after a page refresh. Before the change, users would select a time, click submit, and receive an error message that the slot was taken. Conversion plummeted because the site lacked real-time sync.\n\nAfter moving the logic to a direct database check, the calendar greyed out unavailable slots instantly. The friction vanished.\n\nTry this: change your booking button text from \"Submit Request\" to \"Confirm Available Slot.\" It shifts the user mindset from waiting for your approval to securing their own time. This small nudge reduces the anxiety of the unknown.\n\nIf you want to sync your WordPress availability with your actual operations, let me know.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-22-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-23",
+    "status": "queued",
+    "slot": "2026-12-23-UK",
+    "service": "Full-Stack Development",
+    "buffer_post_id": "6b29ae83cb590a9c24eb89b1",
+    "due_at": "2026-12-23T09:00:00.000Z",
+    "text": "A potential client hits your booking page and stares at the time slots, then closes the tab. They were ready to hire you, but your system showed a slot that was already taken by a team member in another timezone.\n\nBooking conflicts happen when your calendar widget and your internal dispatch system don't talk to each other. It creates a friction point that feels like a lack of professional polish to the buyer.\n\nAs a full-stack developer, I build custom synchronisation layers that lock slots across your entire stack the second a request is initiated. It stops the double-booking before it reaches your inbox.\n\nIf you want to see how a bespoke sync could tidy up your scheduling flow, send me a message with a brief note on which tools you currently use to manage your time and client requests.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-23-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
