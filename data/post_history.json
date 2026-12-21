@@ -336,5 +336,16 @@
     "text": "You send a quote, and the customer replies with a question about a line item you thought was clear. This is the moment where momentum stalls. It is rarely a problem with your pricing; it is usually a problem with how the value is presented in that document. \n\nBefore you send the next quote, look at your template through the lens of a data audit. If your customer has to hunt for the total cost or the expected delivery date, you are asking them to perform mental labour. \n\nI build custom analytics views that highlight the specific variables your customers query most often. By identifying which parts of your quote trigger the most questions, we can structure your proposal to answer those needs before they are even voiced. \n\nIf you have a recurring set of questions that slow down your sign-offs, feel free to message me. We can look at how to map those friction points to your data.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-22-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-22",
+    "status": "queued",
+    "slot": "2026-12-22-US",
+    "service": "WordPress",
+    "buffer_post_id": "6b29ae74cb590a9c24eb8698",
+    "due_at": "2026-12-22T17:00:00.000Z",
+    "text": "A customer reaches your booking calendar, stares at the time slots for five seconds, and closes the tab. They were ready to hire you, but your WordPress site forced them to guess if a slot was actually available or just a placeholder.\n\nI recently overhauled a booking flow where the calendar updated availability only after a page refresh. Before the change, users would select a time, click submit, and receive an error message that the slot was taken. Conversion plummeted because the site lacked real-time sync.\n\nAfter moving the logic to a direct database check, the calendar greyed out unavailable slots instantly. The friction vanished.\n\nTry this: change your booking button text from \"Submit Request\" to \"Confirm Available Slot.\" It shifts the user mindset from waiting for your approval to securing their own time. This small nudge reduces the anxiety of the unknown.\n\nIf you want to sync your WordPress availability with your actual operations, let me know.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-22-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
