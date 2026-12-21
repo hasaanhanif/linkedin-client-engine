@@ -325,5 +325,16 @@
     "text": "A customer reaches your order tracking page, enters their number, and sees a spinning wheel for ten seconds before a generic status appears. In that window, they are already opening a new tab to email your support team. \n\nThis friction is a full-stack development problem. It happens when your frontend interface waits on multiple legacy database queries to assemble a single status string. \n\nIf you want to diagnose this, try a five-minute test. Open your network tab while tracking a live order. If you see more than three distinct requests firing to separate endpoints, you are forcing your customer to wait for your infrastructure to talk to itself. \n\nConsolidating these into a single, optimized API response can turn a ten-second wait into an instant update. This reduces support volume and keeps the customer within your ecosystem. \n\nIf you are seeing slow response times on your tracking portal, let me know. I can help you streamline your data architecture.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-21-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-22",
+    "status": "queued",
+    "slot": "2026-12-22-UK",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b29ae6814f5e292b14ed058",
+    "due_at": "2026-12-22T09:00:00.000Z",
+    "text": "You send a quote, and the customer replies with a question about a line item you thought was clear. This is the moment where momentum stalls. It is rarely a problem with your pricing; it is usually a problem with how the value is presented in that document. \n\nBefore you send the next quote, look at your template through the lens of a data audit. If your customer has to hunt for the total cost or the expected delivery date, you are asking them to perform mental labour. \n\nI build custom analytics views that highlight the specific variables your customers query most often. By identifying which parts of your quote trigger the most questions, we can structure your proposal to answer those needs before they are even voiced. \n\nIf you have a recurring set of questions that slow down your sign-offs, feel free to message me. We can look at how to map those friction points to your data.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-22-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
