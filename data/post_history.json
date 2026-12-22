@@ -358,5 +358,16 @@
     "text": "A potential client hits your booking page and stares at the time slots, then closes the tab. They were ready to hire you, but your system showed a slot that was already taken by a team member in another timezone.\n\nBooking conflicts happen when your calendar widget and your internal dispatch system don't talk to each other. It creates a friction point that feels like a lack of professional polish to the buyer.\n\nAs a full-stack developer, I build custom synchronisation layers that lock slots across your entire stack the second a request is initiated. It stops the double-booking before it reaches your inbox.\n\nIf you want to see how a bespoke sync could tidy up your scheduling flow, send me a message with a brief note on which tools you currently use to manage your time and client requests.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-23-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-23",
+    "status": "queued",
+    "slot": "2026-12-23-US",
+    "service": "n8n AI Automation",
+    "buffer_post_id": "6b2aea28a30292cd832278c1",
+    "due_at": "2026-12-23T17:00:00.000Z",
+    "text": "A customer finishes your intake form, but the confirmation page hangs. They assume it failed and refresh. Now your team has two duplicate entries and a confused lead. \n\nBefore n8n, you might manually delete the duplicate and hope the lead is still interested. After, a workflow checks for incoming emails with identical subjects within a sixty-second window. It merges the data into one record and sends a personalized acknowledgment to the prospect instantly.\n\nThis matters because speed builds trust. When your systems handle the noise, your team focuses on the actual conversation. You stop losing prospects to technical friction and start showing up as the most responsive partner in their inbox. \n\nIf you want to map out how to bridge these gaps in your own intake process, let me know. I build these logic flows to keep your operations clean.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-23-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
