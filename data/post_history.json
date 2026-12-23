@@ -380,5 +380,16 @@
     "text": "A customer is staring at your product page, trying to figure out if they will receive their course materials by Monday, but your delivery details are buried in a generic FAQ link. \n\nBefore, the customer leaves to check your competitors because the uncertainty is too high. After a simple change, the delivery timeline is right under the Add to Cart button.\n\nIn WordPress, this doesn't need a plugin suite. A custom field in your product editor allows you to display dynamic text like \"Order by 2pm for next-day access\" directly on the page. \n\nClarity reduces the friction that stops a sale. When a buyer knows exactly when they get what they paid for, they stop browsing and start purchasing. \n\nIf you want to move your delivery information out of your site footer and into the customer's decision path, send me a message to discuss how we can implement this.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-24-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-24",
+    "status": "queued",
+    "slot": "2026-12-24-US",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b2c397fee91708c6ed20510",
+    "due_at": "2026-12-24T17:00:00.000Z",
+    "text": "A client stares at your checkout page, selects a bundle, but pauses because the shipping cost isn't clear until the final step. They abandon the cart. You assume it is a pricing issue, but the data might show your highest margin product is actually the one causing the most friction.\n\nMost agencies focus on top-line revenue, but profit by product often reveals a costly exception. You might be spending more on customer support for your lowest-margin item than the product actually clears in profit.\n\nTry this: isolate the return rate and support ticket volume for your top three products. You might find that your best-selling item is effectively subsidizing its own hidden operational costs. Understanding this balance is the difference between scaling revenue and scaling complexity.\n\nIf you want to map out how your product margins hold up against real-world support costs, send me a message.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-24-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
