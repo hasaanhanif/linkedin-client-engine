@@ -402,5 +402,16 @@
     "text": "Your sales lead stares at the submit button, clicks once, then clicks again because the page did not refresh instantly. Your CRM now holds two identical records. One rep calls the lead, then a second rep calls them five minutes later. The lead feels like a number, not a person. This is how trust evaporates before a conversation even begins.\n\nI use n8n to build automated deduplication logic that sits between your web form and your CRM. Instead of letting raw data flow into your database, the workflow checks for an existing email address or phone number in real time. If a match exists, it updates the existing record with the new enquiry details instead of creating a second entry.\n\nThis keeps your sales team focused on unique prospects and ensures your communication history remains in one place. If you want to stop the clutter, let me know if you would like me to map out a deduplication flow for your specific CRM.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-25-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-25",
+    "status": "queued",
+    "slot": "2026-12-25-US",
+    "service": "Full-Stack Development",
+    "buffer_post_id": "6b2d8b2e9b795f9a8dc7254b",
+    "due_at": "2026-12-25T17:00:00.000Z",
+    "text": "A homeowner calls to ask why their project plan is blank, while your foreman has the file open on his tablet. You are stuck in the middle, manually forwarding attachments that should be visible to both parties. This disconnect is usually a permissions issue, not a software failure. As a full-stack developer, I see teams lose hours because internal tools do not distinguish between who can read a file and who can edit it. If your current portal allows everyone to see every document, you risk accidental deletions or client confusion. Try setting a granular test today. By restricting a single document view to specific roles, you reduce the risk of someone accidentally modifying a quote or scope of work. It clarifies accountability and keeps your team focused on the correct version of the truth. If you want to audit how your internal tools handle these access levels, send me a message.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-25-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
