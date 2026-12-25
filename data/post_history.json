@@ -424,5 +424,16 @@
     "text": "A prospect hits your booking calendar, stares at the available slots, and closes the tab. They were ready to hire you, but your system showed them a desert of availability. You mark it as a lost lead, but the data does not tell you if they were intimidated by the lack of choice or simply busy at those specific hours. \n\nAnalytics often stops at counting booked calls. It rarely tracks the friction in the gap between a user opening your calendar and actually picking a time. When you only measure the final outcome, you lose the signal on why your conversion rate is flat. \n\nTry adding a single tracking event to your calendar widget that logs a click on a time slot that is never completed. It reveals if your pricing or prerequisites are causing second thoughts at the very last second. \n\nIf you have a hunch about where your intake process is leaking, send me a message to discuss how we can map those specific user drop-off points.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-26-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-26",
+    "status": "queued",
+    "slot": "2026-12-26-US",
+    "service": "WordPress",
+    "buffer_post_id": "6b2edcc920526577bb80cc6f",
+    "due_at": "2026-12-26T17:00:00.000Z",
+    "text": "A customer reaches your checkout page, enters their address, and stares at the shipping method selection for ten seconds before closing the tab. They were ready to buy, but the design forced them to calculate a cost they did not expect yet.\n\nIn WooCommerce, the default behavior often hides shipping rates behind a zip code lookup or a secondary click. This friction point is where most abandoned carts happen. A simple change is to display the estimated shipping cost clearly alongside the product total before they even reach the payment fields.\n\nIf you want to reduce this hesitation, try moving the shipping calculation to a flat summary box at the top of the checkout. It keeps the customer focused on the total rather than the extra steps. If you are struggling with a clunky checkout flow on your site, feel free to message me to discuss a custom fix for your store.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-26-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
