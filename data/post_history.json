@@ -435,5 +435,16 @@
     "text": "A customer reaches your checkout page, enters their address, and stares at the shipping method selection for ten seconds before closing the tab. They were ready to buy, but the design forced them to calculate a cost they did not expect yet.\n\nIn WooCommerce, the default behavior often hides shipping rates behind a zip code lookup or a secondary click. This friction point is where most abandoned carts happen. A simple change is to display the estimated shipping cost clearly alongside the product total before they even reach the payment fields.\n\nIf you want to reduce this hesitation, try moving the shipping calculation to a flat summary box at the top of the checkout. It keeps the customer focused on the total rather than the extra steps. If you are struggling with a clunky checkout flow on your site, feel free to message me to discuss a custom fix for your store.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-26-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-27",
+    "status": "queued",
+    "slot": "2026-12-27-UK",
+    "service": "Full-Stack Development",
+    "buffer_post_id": "6b2edcd473b72b98a4d60dfb",
+    "due_at": "2026-12-27T09:00:00.000Z",
+    "text": "A customer is staring at your product page, ready to commit, but your stock counter is stuck at one unit. They hesitate because they aren't sure if that single item is reserved for them or already in another person's basket.\n\nThis gap between your database and the browser interface costs you conversions. As a full-stack developer, I build real-time inventory hooks that resolve this ambiguity. You can test your current setup by opening your site in two browser windows simultaneously. Add the last item to the cart in both sessions.\n\nIf both allow it, you are risking overselling and manual refunds. A simple change is to implement a temporary lock on the item once it enters a cart, expiring after ten minutes of inactivity. It turns a point of friction into a sense of urgency. If your checkout flow has similar logic gaps, let me know if you would like to audit your inventory synchronisation.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-27-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
