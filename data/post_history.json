@@ -468,5 +468,16 @@
     "text": "A homeowner finishes your contact form, but the confirmation page hangs for five seconds. They assume it failed and submit it again. Now your team has two duplicate enquiries to chase.\n\nThis is a common friction point on WordPress sites when service area pages lack clear feedback. If you have multiple location pages, your site should confirm the specific area being served instantly.\n\nTry this: replace your generic contact form success message with one that mentions the town. Instead of \"Message sent,\" use \"We have received your enquiry for [Town Name]. Our team will be in touch shortly.\"\n\nThis small design change reduces anxiety and stops the user from refreshing the page or submitting again. It signals that your business is locally focused rather than a generic national call centre.\n\nIf you want to audit your WordPress service pages for these small usability gaps, let me know.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-28-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-28",
+    "status": "queued",
+    "slot": "2026-12-28-US",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b3175bbbecfa982019ebbc7",
+    "due_at": "2026-12-28T17:00:00.000Z",
+    "text": "A sales manager stares at a list of fifty deals in the pipeline, all marked as active, but three have not moved in six months. They are ghost deals. They clutter your forecast and hide the real momentum of your training cohorts.\n\nWhen deals sit too long, they lose their signal. Data analytics can help you stop guessing which ones are actually dead. You do not need a massive overhaul to see this clearly.\n\nTry building a simple prototype: map your deal stages against the last touch date. If a deal exceeds your average sales cycle by 20 percent, trigger a specific flag. This small change prevents your team from chasing leads that have already moved on, allowing you to focus on the ones that still have life.\n\nI can build a focused prototype that identifies these ageing deals in your existing CRM data. Send me a message if you would like to discuss how to isolate that stalling point.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-28-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
