@@ -457,5 +457,16 @@
     "text": "A customer stares at your booking calendar, hovers over a slot, and closes the tab. They were ready to hire you, but your system showed them a blank confirmation page for ten seconds. \n\nThey assumed the request failed. You lost a lead because your automation lacked a bridge between the booking tool and the customer's intent.\n\nI use n8n to build automated flows that trigger instant, personalized reminders the moment a booking is confirmed. Instead of a generic success page, we send a brief SMS or email that confirms the appointment details and adds a calendar invite directly to their device.\n\nTry this: change your confirmation message from 'Booking Received' to 'You are all set for Tuesday at 10 AM. Check your inbox for the calendar invite.' This simple shift reduces anxiety and shows the customer their action was successful immediately.\n\nIf you are losing leads to silent confirmation pages, let's look at your current workflow.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-27-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-28",
+    "status": "queued",
+    "slot": "2026-12-28-UK",
+    "service": "WordPress",
+    "buffer_post_id": "6b3175b0becfa982019eb944",
+    "due_at": "2026-12-28T09:00:00.000Z",
+    "text": "A homeowner finishes your contact form, but the confirmation page hangs for five seconds. They assume it failed and submit it again. Now your team has two duplicate enquiries to chase.\n\nThis is a common friction point on WordPress sites when service area pages lack clear feedback. If you have multiple location pages, your site should confirm the specific area being served instantly.\n\nTry this: replace your generic contact form success message with one that mentions the town. Instead of \"Message sent,\" use \"We have received your enquiry for [Town Name]. Our team will be in touch shortly.\"\n\nThis small design change reduces anxiety and stops the user from refreshing the page or submitting again. It signals that your business is locally focused rather than a generic national call centre.\n\nIf you want to audit your WordPress service pages for these small usability gaps, let me know.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-28-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
