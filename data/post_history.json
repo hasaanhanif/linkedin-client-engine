@@ -490,5 +490,16 @@
     "text": "A customer finishes your enquiry form, but the confirmation page remains blank for ten seconds. They assume the request failed and refresh the page. Now your inbox has two identical messages, and you have lost the momentum of a hot lead.\n\nMost shop owners treat email as a dumping ground for customer intent. Instead, use n8n to treat every incoming enquiry as a structured data packet. You can automatically extract the specific product interest, urgency, and delivery postcode the moment it arrives.\n\nTry this: move your enquiry form away from a generic 'message' box. Add a specific field for 'Expected delivery date'. Use n8n to parse that single field against your current stock levels. It stops the back-and-forth emails that kill small conversions.\n\nIf you want a workflow that pulls these details directly into your dispatch sheet, let me know.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-29-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-29",
+    "status": "queued",
+    "slot": "2026-12-29-US",
+    "service": "Full-Stack Development",
+    "buffer_post_id": "6b33003d6e77178542001257",
+    "due_at": "2026-12-29T17:00:00.000Z",
+    "text": "A customer stares at your inventory PDF, scrolls past the third page, and closes the tab because they cannot find the specific part number they need. They were ready to buy, but your static document became a friction point. As a full-stack developer, I help distributors move away from static files toward searchable, live catalogues. A small prototype can bridge this gap without rebuilding your entire backend. If you have a CSV of your current stock, I can build a simple, filterable interface that lets users search by SKU or category in milliseconds. This improves the buyer experience immediately by removing the manual hunt for data. It turns a passive document into an active sales tool. If you want to see how a lightweight searchable interface would look with your own data, send me a message and we can discuss a small pilot.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-29-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
