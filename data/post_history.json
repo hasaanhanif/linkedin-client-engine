@@ -501,5 +501,16 @@
     "text": "A customer stares at your inventory PDF, scrolls past the third page, and closes the tab because they cannot find the specific part number they need. They were ready to buy, but your static document became a friction point. As a full-stack developer, I help distributors move away from static files toward searchable, live catalogues. A small prototype can bridge this gap without rebuilding your entire backend. If you have a CSV of your current stock, I can build a simple, filterable interface that lets users search by SKU or category in milliseconds. This improves the buyer experience immediately by removing the manual hunt for data. It turns a passive document into an active sales tool. If you want to see how a lightweight searchable interface would look with your own data, send me a message and we can discuss a small pilot.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-29-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-30",
+    "status": "queued",
+    "slot": "2026-12-30-UK",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b33004813c76ae06207dfc2",
+    "due_at": "2026-12-30T09:00:00.000Z",
+    "text": "Your dashboard shows a flat line for repeat orders, but the sales team insists customers are returning. You are likely missing the nuance between a one-time purchase and a loyal account because your data treats every transaction as an isolated event. Without linking these sessions, you cannot identify which service triggers the second purchase.\n\nTo bridge this gap, you do not need a full overhaul. Start with a prototype that tags customers by their first interaction type. If a client buys a discovery audit, flag them. If they then book a follow-up implementation, you have a conversion path. This reveals the specific service that acts as your anchor for long-term revenue.\n\nI build these lightweight analytics models to clarify your customer journey. If you want to see which of your services actually drives repeat business, let us discuss how to map your existing data.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-30-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
