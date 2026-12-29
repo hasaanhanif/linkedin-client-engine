@@ -512,5 +512,16 @@
     "text": "Your dashboard shows a flat line for repeat orders, but the sales team insists customers are returning. You are likely missing the nuance between a one-time purchase and a loyal account because your data treats every transaction as an isolated event. Without linking these sessions, you cannot identify which service triggers the second purchase.\n\nTo bridge this gap, you do not need a full overhaul. Start with a prototype that tags customers by their first interaction type. If a client buys a discovery audit, flag them. If they then book a follow-up implementation, you have a conversion path. This reveals the specific service that acts as your anchor for long-term revenue.\n\nI build these lightweight analytics models to clarify your customer journey. If you want to see which of your services actually drives repeat business, let us discuss how to map your existing data.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-30-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-30",
+    "status": "queued",
+    "slot": "2026-12-30-US",
+    "service": "WordPress",
+    "buffer_post_id": "6b342f2a929979eff7777934",
+    "due_at": "2026-12-30T17:00:00.000Z",
+    "text": "A visitor hits your product page, clicks a thumbnail, and waits three seconds for the high-resolution image to snap into focus. That delay is where they decide if your site is a professional operation or an amateur setup. In WordPress, this often happens because heavy assets are loading before the core content.\n\nTo see if you are losing them, open your site in an incognito window and watch the images. If you see a blur-to-sharp transition, you are losing momentum. Try this: ensure your WordPress theme is set to lazy-load images only after the initial fold is rendered. It keeps the page feeling responsive while the heavy lifting happens in the background.\n\nIf you want a quick audit of your specific WordPress asset loading sequence, send me a message.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-30-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
