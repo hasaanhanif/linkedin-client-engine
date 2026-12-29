@@ -479,5 +479,16 @@
     "text": "A sales manager stares at a list of fifty deals in the pipeline, all marked as active, but three have not moved in six months. They are ghost deals. They clutter your forecast and hide the real momentum of your training cohorts.\n\nWhen deals sit too long, they lose their signal. Data analytics can help you stop guessing which ones are actually dead. You do not need a massive overhaul to see this clearly.\n\nTry building a simple prototype: map your deal stages against the last touch date. If a deal exceeds your average sales cycle by 20 percent, trigger a specific flag. This small change prevents your team from chasing leads that have already moved on, allowing you to focus on the ones that still have life.\n\nI can build a focused prototype that identifies these ageing deals in your existing CRM data. Send me a message if you would like to discuss how to isolate that stalling point.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-28-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2026-12-29",
+    "status": "queued",
+    "slot": "2026-12-29-UK",
+    "service": "n8n AI Automation",
+    "buffer_post_id": "6b330032f01cea63a0bf433c",
+    "due_at": "2026-12-29T09:00:00.000Z",
+    "text": "A customer finishes your enquiry form, but the confirmation page remains blank for ten seconds. They assume the request failed and refresh the page. Now your inbox has two identical messages, and you have lost the momentum of a hot lead.\n\nMost shop owners treat email as a dumping ground for customer intent. Instead, use n8n to treat every incoming enquiry as a structured data packet. You can automatically extract the specific product interest, urgency, and delivery postcode the moment it arrives.\n\nTry this: move your enquiry form away from a generic 'message' box. Add a specific field for 'Expected delivery date'. Use n8n to parse that single field against your current stock levels. It stops the back-and-forth emails that kill small conversions.\n\nIf you want a workflow that pulls these details directly into your dispatch sheet, let me know.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-29-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
