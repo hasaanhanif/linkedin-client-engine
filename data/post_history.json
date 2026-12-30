@@ -545,5 +545,16 @@
     "text": "Your order dashboard shows a status of 'pending' for three days, but the warehouse team already shipped the items yesterday. You are left manually reconciling spreadsheets while your customer sends follow-up emails asking for a tracking number. \n\nThis friction happens when your e-commerce platform and your fulfillment software act like two strangers who refuse to talk. You can fix this by using n8n to build a bridge that forces them to sync status updates in real-time. \n\nTry adding a 'Status Sync' check to your workflow. Instead of waiting for a manual update, set a trigger that pulls the tracking ID from your warehouse tool the moment it is generated, then pushes it directly to your customer order profile. This eliminates the uncertainty that drives support tickets and keeps your operations lean. If you want to see how to map these specific data fields, let me know.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2026-12-31-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2027-01-01",
+    "status": "queued",
+    "slot": "2027-01-01-UK",
+    "service": "WordPress",
+    "buffer_post_id": "6b3598841ce30ac4b72e70fa",
+    "due_at": "2027-01-01T09:00:00.000Z",
+    "text": "A sales lead stares at the empty notification inbox on your WordPress dashboard, unaware that three enquiries arrived overnight but failed to trigger an alert. In the world of specialist distribution, an email that never arrives is a lost contract. Many WordPress forms rely on the server to handle mail, which is often unreliable. If you are missing enquiries, the fix is usually moving away from default mail functions to a dedicated SMTP plugin that authenticates your connection. This ensures your server is a trusted sender rather than a source of spam. Before you troubleshoot your entire site, verify your delivery pipeline with a simple test. If you are curious about how to stabilise your form notifications or need a reliable SMTP configuration, send me a message to discuss your setup.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2027-01-01-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
