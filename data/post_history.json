@@ -567,5 +567,16 @@
     "text": "You look at your dispatch board and see a crew listed as available, yet your field manager is calling to say they are already at capacity for the afternoon. This gap between what your software shows and what is actually happening on the ground is where profit leaks out. \n\nCapacity planning is often treated as a static calendar entry, but it is really a data problem. If your current system doesn't account for travel time buffers or job site variables, you are overcommitting and burning out your technicians.\n\nTry this: Take your last ten jobs and compare the estimated duration in your system against the actual time billed. If the variance is higher than fifteen percent, your planning model is broken. Fixing this doesn't require a new software suite, just a more accurate way to weigh your existing data. \n\nIf you want to look at how to build a better forecast model using the data you already have, send me a message.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2027-01-01-US.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2027-01-02",
+    "status": "queued",
+    "slot": "2027-01-02-UK",
+    "service": "n8n AI Automation",
+    "buffer_post_id": "6b36cdbcbb0f54f22d1a8559",
+    "due_at": "2027-01-02T09:00:00.000Z",
+    "text": "Your support inbox shows a ticket marked urgent, but your team has already resolved it via phone. Because the two systems do not talk, you spend your morning manually reconciling logs instead of focusing on your next client. Escalation is expensive when it relies on human memory.\n\nI use n8n to build automated bridges between your helpdesk and operational tools. This ensures that when a status changes in one place, it updates everywhere instantly.\n\nTry this diagnostic: add a hidden tag to your support emails that triggers a status sync only when a ticket reaches a specific priority level. It stops noise from cluttering your dashboard and keeps your team aligned on what actually needs attention.\n\nIf you want to move away from manual status updates, message me to discuss how we could sync your specific helpdesk and project management tools.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2027-01-02-UK.png",
+    "image_source": "workflow-diagram"
   }
 ]
