@@ -556,5 +556,16 @@
     "text": "A sales lead stares at the empty notification inbox on your WordPress dashboard, unaware that three enquiries arrived overnight but failed to trigger an alert. In the world of specialist distribution, an email that never arrives is a lost contract. Many WordPress forms rely on the server to handle mail, which is often unreliable. If you are missing enquiries, the fix is usually moving away from default mail functions to a dedicated SMTP plugin that authenticates your connection. This ensures your server is a trusted sender rather than a source of spam. Before you troubleshoot your entire site, verify your delivery pipeline with a simple test. If you are curious about how to stabilise your form notifications or need a reliable SMTP configuration, send me a message to discuss your setup.",
     "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2027-01-01-UK.png",
     "image_source": "workflow-diagram"
+  },
+  {
+    "date": "2027-01-01",
+    "status": "queued",
+    "slot": "2027-01-01-US",
+    "service": "Data Analytics",
+    "buffer_post_id": "6b36cdb12d966fc1e36aca66",
+    "due_at": "2027-01-01T17:00:00.000Z",
+    "text": "You look at your dispatch board and see a crew listed as available, yet your field manager is calling to say they are already at capacity for the afternoon. This gap between what your software shows and what is actually happening on the ground is where profit leaks out. \n\nCapacity planning is often treated as a static calendar entry, but it is really a data problem. If your current system doesn't account for travel time buffers or job site variables, you are overcommitting and burning out your technicians.\n\nTry this: Take your last ten jobs and compare the estimated duration in your system against the actual time billed. If the variance is higher than fifteen percent, your planning model is broken. Fixing this doesn't require a new software suite, just a more accurate way to weigh your existing data. \n\nIf you want to look at how to build a better forecast model using the data you already have, send me a message.",
+    "image_url": "https://raw.githubusercontent.com/hasaanhanif/linkedin-client-engine/main/docs/media/2027-01-01-US.png",
+    "image_source": "workflow-diagram"
   }
 ]
